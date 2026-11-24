@@ -36,18 +36,21 @@ Turn code review findings into comments the user can leave on a merge request (M
 - State the problem as a fact before the question: what the code does and the concrete consequence, such as the input that fails or the error it raises. Do not hedge the facts. Put the politeness in the question, not in doubt about the evidence.
 - Use "we" for the proposed change and "this" for the code under the comment.
 - Include the concrete fix. When the fix is a few lines, add it as a fenced code block with a language tag. Do not use platform `suggestion` blocks.
+- Split the body into short paragraphs separated by a blank line: first the problem facts, then the question that proposes the change, then the optional code block. Do this for every comment, including two-sentence nits. The `nit: ` prefix stays at the start of the first paragraph.
 - Write each comment so it makes sense on its own. The author reads it next to one line of the diff, without the review or the other comments. Do not refer to the review, finding numbers, "the reviewer", or other comments.
 - Do not repeat the location the comment is anchored to. Cite any other location as `path/to/file.ts:42`.
-- Keep the body to one to four sentences, plus the optional code block.
+- Keep the body to one to four sentences, plus the optional code block. Each paragraph holds one or two sentences.
 - Do not add praise, apologies, greetings, sign-offs, or emoji.
 
 ## Output format
 
-Start with the line `Draft comments (N). Nothing has been posted.`, where N is the number of drafts. Then show each draft as a numbered heading followed by the comment body, verbatim:
+Start with the line `Draft comments (N). Nothing has been posted.`, where N is the number of drafts. Then show each draft as a numbered heading followed by the comment body, verbatim, keeping its blank lines:
 
 ### 1. `path/to/file.ts:42` (blocking)
 
 `user.first` is optional, so ...
+
+Should we ...?
 
 Use `(non-blocking)` for non-blocking drafts. For a finding with no file and line, write `MR-level` in place of the location. After the drafts, add a "Not drafted" list if any finding was skipped. End there. Do not add a closing question or offer.
 
@@ -61,7 +64,9 @@ Avoid:
 
 Write:
 
-> `user.first` is optional, so `user.first.trim()` throws a `TypeError` when a user has no first name. Should we default it to an empty string?
+> `user.first` is optional, so `user.first.trim()` throws a `TypeError` when a user has no first name.
+>
+> Should we default it to an empty string?
 >
 > ```ts
 > const first = (user.first ?? "").trim();
@@ -75,8 +80,12 @@ Avoid:
 
 Write:
 
-> nit: `formatAge(1)` returns "1 years". Could we return "1 year" when `age` is 1?
+> nit: `formatAge(1)` returns "1 years".
+>
+> Could we return "1 year" when `age` is 1?
 
 Non-blocking finding where the fix is a design choice:
 
-> nit: This retries every error, including 400 responses that fail the same way on every attempt. What do you think about retrying only 5xx responses and network errors?
+> nit: This retries every error, including 400 responses that fail the same way on every attempt.
+>
+> What do you think about retrying only 5xx responses and network errors?
