@@ -1,0 +1,7 @@
+{
+  "name": "agents-tooling",
+  "private": true,
+  "devDependencies": {
+    "tsx": "4.20.4"
+  }
+}

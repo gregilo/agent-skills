@@ -1,0 +1,4 @@
+# pnpm 12 blocks dependency build scripts until each one is decided.
+# tsx works without esbuild's postinstall (the binary comes from @esbuild/darwin-arm64).
+allowBuilds:
+  esbuild: false

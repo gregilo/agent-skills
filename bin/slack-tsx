@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+ASDF_NODEJS_VERSION=$(awk '$1 == "nodejs" { print $2; exit }' "$HOME/.agents/.tool-versions")
+if [ -z "$ASDF_NODEJS_VERSION" ]; then
+  echo "No nodejs version set in $HOME/.agents/.tool-versions" >&2
+  exit 1
+fi
+export ASDF_NODEJS_VERSION
+exec "$HOME/.agents/node_modules/.bin/tsx" "$@"
