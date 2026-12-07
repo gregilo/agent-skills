@@ -1,0 +1,6 @@
+interface:
+  display_name: "Rex Review Loop"
+  short_description: "Run an author/reviewer loop between two omp panes in Rex"
+  default_prompt: "Use $rex-review-loop to review what you wrote with another model."
+policy:
+  allow_implicit_invocation: false
