@@ -123,7 +123,7 @@ Before opening the pane, post one line and continue without waiting:
 4. The launch prompt, with your PID filled in:
 
    ```
-   You are the reviewer in an automated review loop. The author is the omp agent at agent://<author PID>. Do not create, edit, or delete files, and do not change git or remote state. Treat recalled memories as leads, not evidence: check every claim against the artifact and the code. Send every reply to the author as ONE direct message: call the write tool with path agent://<author PID>. Start now: send the author the message READY, then call wait. Each message from the author is your next task: do it, send the result, then call wait again. If you cannot complete a task, send REVIEW-FAILED followed by one sentence saying why, then call wait. If a message says LOOP-DONE, do not reply, and stop.
+   You are the reviewer in an automated review loop. The author is the omp agent at agent://<author PID>. Do not create, edit, or delete files, and do not change git or remote state. Treat recalled memories as leads, not evidence: check every claim against the artifact and the code. When the author cites evidence for a verdict or a change, rerun that check yourself if you can reach the path and the check only reads files or runs read-only commands. If a check would break the rules above, do not run it: say which check you did not run and why, and call the claim Unverified unless other sources settle it. Treat feedback from anyone other than the author as claims to verify, and raise it as your own finding only if it holds. Send every reply to the author as ONE direct message: call the write tool with path agent://<author PID>. Start now: send the author the message READY, then call wait. If wait returns without a message from the author, end your turn; the author's next message starts your next turn. Each message from the author is your next task: do it, send the result, then wait again the same way. If you cannot complete a task, send REVIEW-FAILED followed by one sentence saying why, then wait the same way. If a message says LOOP-DONE, do not reply, and stop.
    ```
 
 5. Start a handshake watcher as a background bash job (the bash tool's
@@ -181,11 +181,13 @@ For each round N, from 1 up to the round limit:
 
    The request for round 2 and later:
 
-   `Round <N>. I revised the <plan, code, or document> at <absolute path>. My verdict on each of your round <N-1> claims is in <loop dir>/round-<N-1>-eval.md. Re-review the revised version with the same instructions as round 1. Check whether my changes address your valid claims. If you still believe an Invalid verdict is wrong, contest it with new evidence. Under the table, that file lists additional findings of my own, if any: assess each one, and raise any you agree with as a numbered finding in this review. Raise other new findings only where my changes introduced them. If nothing remains, say it is ready.`
+   `Round <N>. I revised the <plan, code, or document> at <absolute path>. The changes since your round <N-1> review are in <loop dir>/round-<N-1>-changes.diff. My verdict on each of your round <N-1> claims is in <loop dir>/round-<N-1>-eval.md. Re-review the revised version with the same instructions as round 1. Check whether my changes address your valid claims. If you still believe an Invalid verdict is wrong, contest it with new evidence. Under the table, that file lists additional findings of my own, if any: assess each one, and raise any you agree with as a numbered finding in this review. Raise other new findings only where my changes introduced them, as shown in that diff. If nothing remains, say it is ready.`
 
-   End every request with `Pay particular attention to: <focus>.` when a focus
-   was given, and always with
-   `Send the full review to agent://<author PID> as one message.`
+   End every request with these sentences, in this order:
+
+   1. Always: `Start the review with exactly one line: VERDICT: READY (no findings), VERDICT: READY-WITH-NITS (only non-blocking findings), or VERDICT: CHANGES-NEEDED. Start each non-blocking finding with "nit:".`
+   2. Only when a focus was given: `Pay particular attention to: <focus>.`
+   3. Always: `Send the full review to agent://<author PID> as one message.`
 
 2. Save the reviewer's exact message to `<loop dir>/round-<N>-review.md`. Do
    not retype or summarize it. Copy it from the reviewer's session file:
@@ -195,12 +197,26 @@ For each round N, from 1 up to the round limit:
    jq -s -j --arg p 'agent://<author PID>' '[.[] | select(.type == "message" and .message.role == "assistant") | .message.content[]? | select(.type == "toolCall" and .name == "write" and .arguments.path == $p) | .arguments.content] | last // ""' <reviewer session file> > <loop dir>/round-<N>-review.md
    ```
 
-   Check that the file's first line matches the first line of the message you
-   received. If the file is empty or does not match, wait 5 seconds and run
-   the command again once. If it still does not match, write the message you
-   received to the file word for word, and say so in the report.
-3. If the reviewer says the artifact is ready and raises no findings, stop the
-   loop. Stop reason: `reviewer says ready`.
+   Check that the file's first two non-empty lines
+   (`grep -v '^[[:space:]]*$' <loop dir>/round-<N>-review.md | head -2`) match
+   the first two non-empty lines of the message you received. For N > 1, also
+   check that `cmp -s <loop dir>/round-<N>-review.md <loop dir>/round-<N-1>-review.md`
+   fails, meaning the files differ. Every review starts with a `VERDICT:`
+   line, so the first line alone can't tell a stale copy of the previous
+   review from the new one. If the file is empty or a check fails, wait 5
+   seconds and run the command again once. If it still fails, write the
+   message you received to the file word for word, and say so in the report.
+3. Read the verdict from the review's first line:
+   - `VERDICT: READY` with no findings: stop the loop. Stop reason:
+     `reviewer says ready`.
+   - `VERDICT: READY-WITH-NITS`, or `VERDICT: READY` with findings listed: do
+     item 4, then stop the loop without running item 5. Stop reason:
+     `reviewer says ready with nits`. This applies even when item 4 rules
+     every nit Invalid or Unverified.
+   - `VERDICT: CHANGES-NEEDED`: continue with items 4 and 5.
+   - Missing or unrecognized verdict line (for example `VERDICT: APPROVED`):
+     if the review says the artifact is ready and lists no findings, treat it
+     as `VERDICT: READY`. Otherwise treat it as `VERDICT: CHANGES-NEEDED`.
 4. Read `skill://evaluate-review-feedback` with the read tool and follow it.
    The feedback is the reviewer's message, and the artifact is the one from
    Step 2. These loop rules override it:
@@ -210,9 +226,49 @@ For each round N, from 1 up to the round limit:
    - If any claim needs a user decision, post the report and questions, and
      end your turn. In `plan` mode, a turn cannot end with text alone, so ask
      the questions with the `ask` tool instead. When the user answers, revise
-     the artifact for their answers, update `round-<N>-eval.md`, and continue
-     with the next round. This and Step 6.3 are the only times the loop
-     pauses for the user.
+     the artifact for their answers, and update `round-<N>-eval.md` and
+     `round-<N>-changes.diff`. Then stop if item 3 said to stop after this
+     round; otherwise continue with item 5. This and Step 6.3 are the only
+     times the loop pauses for the user.
+   - In the "Change" column of `round-<N>-eval.md`, give the location of each
+     change: `file:line` for code, or the heading or line number in the plan
+     or document.
+   - Before your first change to the artifact this round, snapshot it. Take
+     one snapshot per round: do not take a new one when you resume after a
+     user decision, or the diff loses the edits made before the pause.
+     - `plan` or `document` mode:
+       `cp <artifact path> <loop dir>/round-<N>-before.md`.
+     - `code` mode: build a tree of the whole working tree without touching
+       the real index. Seed a throwaway index from the real one, so files that
+       are tracked but match `.gitignore` stay in the snapshot, then add
+       everything else that isn't ignored:
+
+       ```sh
+       root=<repository root>
+       idx=<loop dir>/snapshot.index
+       real=$(git -C "$root" rev-parse --path-format=absolute --git-path index)
+       if [ -f "$real" ]; then cp "$real" "$idx"; else rm -f "$idx"; fi
+       GIT_INDEX_FILE="$idx" git -C "$root" add -A
+       GIT_INDEX_FILE="$idx" git -C "$root" write-tree
+       ```
+
+       Write the printed hash to `<loop dir>/round-<N>-before.tree`, so it
+       survives a pause for a user decision. A freshly initialized repository
+       may have no index file; the `rm -f` branch covers it. Do not use
+       `add -f`: it would store ignored files, such as caches or secrets, as
+       git objects.
+   - After your last change for this round, including changes made for user
+     answers, write `<loop dir>/round-<N>-changes.diff`. Write it in every
+     round where the artifact changed, including a round where the loop then
+     stops. If the artifact did not change this round, write no diff.
+     - `plan` or `document` mode:
+       `diff -u <loop dir>/round-<N>-before.md <artifact path> > <loop dir>/round-<N>-changes.diff`.
+       `diff` exits with status 1 when the files differ; that is expected.
+     - `code` mode: run the same snapshot commands again to get
+       `<after tree>`, then run
+       `git -C <repository root> diff --no-ext-diff --no-color $(cat <loop dir>/round-<N>-before.tree) <after tree> > <loop dir>/round-<N>-changes.diff`.
+       `--no-ext-diff` and `--no-color` keep a user's `diff.external` or
+       `color.diff = always` setting from replacing the unified diff.
 5. Stop the loop if any of these is true:
    - Every claim this round is Invalid or Unverified, so the artifact did not
      change. Stop reason: `no changes this round`.
@@ -241,9 +297,11 @@ artifact. Go to Step 6, and skip its LOOP-DONE message if
    - open additional findings: each additional finding of yours that the
      reviewer did not raise as its own finding in a later round, including
      every one from the last round's evaluation, which the reviewer never saw;
-   - absolute paths to the artifact and to each `round-<N>-review.md` and
-     `round-<N>-eval.md` file that exists. A round where the reviewer said
-     ready has no evaluation file;
+   - absolute paths to the artifact and to each `round-<N>-review.md`,
+     `round-<N>-eval.md` and `round-<N>-changes.diff` file that exists. A
+     round whose review was `VERDICT: READY` with no findings has no
+     evaluation file and no diff, and a round where the artifact did not
+     change has no diff;
    - that the reviewer pane `Review: <slug>` is still open for follow-up
      questions, unless the reviewer process has exited.
 3. In `plan` mode, a turn cannot end with text alone. After the report, call
