@@ -37,7 +37,7 @@ use the default for anything the user did not give:
 |---|---|
 | Reviewer | Chosen by your own model's family: Claude → sol. GPT or Gemini → opus. |
 | Focus | None |
-| Rounds | 3, the maximum number of review rounds |
+| Rounds | 6, the maximum number of review rounds |
 
 Resolve the reviewer to launch flags:
 
