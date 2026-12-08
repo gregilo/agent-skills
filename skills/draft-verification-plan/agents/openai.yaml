@@ -1,0 +1,6 @@
+interface:
+  display_name: "Draft Verification Plan"
+  short_description: "Draft a rollout-ready plan to verify a change"
+  default_prompt: "Use $draft-verification-plan to draft a verification plan for this change."
+policy:
+  allow_implicit_invocation: false
