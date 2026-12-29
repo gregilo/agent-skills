@@ -52,6 +52,32 @@ Use contrast when it corrects a likely misunderstanding and both sides matter:
 
 > The timeout limits each request, not the entire batch. A batch can therefore run longer than 30 seconds.
 
+## Throat-clearing and rhetorical setups
+
+**Before**
+
+> Here's the thing: the migration failed for structural reasons. The impact is significant. Read that again.
+
+**After**
+
+> The migration failed because the new schema adds a `NOT NULL` constraint to `user_id`, and 4,000 existing rows have no user. Backfill those rows before rerunning the migration.
+
+**Before**
+
+> No rewrite. No new framework. One config change. Done.
+
+**After**
+
+> Setting `pool_size` to 20 in `database.yml` fixes the connection timeouts. No code changes are needed.
+
+**Before**
+
+> Why does the build take so long? Consider this: every job installs dependencies from scratch.
+
+**After**
+
+> The build takes 14 minutes because each CI job installs dependencies without a cache. Caching `node_modules` by lockfile hash cuts the build to 4 minutes.
+
 ## Metaphor as explanation
 
 **Before**
