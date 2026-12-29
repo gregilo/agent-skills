@@ -77,16 +77,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-08-14T16:22:33.861Z"
-    },
-    "unslop": {
-      "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
-      "installedAt": "2026-12-29T18:49:09.291Z",
-      "skillFolderHash": "64cfeecdfc3c68d652f98116c5281958be42a26c",
-      "skillPath": "skills/unslop/SKILL.md",
-      "source": "heydamir/unslop",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heydamir/unslop.git",
-      "updatedAt": "2026-12-29T18:49:09.291Z"
     }
   },
   "version": 3

@@ -18,7 +18,6 @@
 
 # Third-party skills; reinstall from .skill-lock.json
 /skills/find-skills/
-/skills/unslop/
 /skills/grill-me/
 /skills/grill-with-docs/
 /skills/grilling/
