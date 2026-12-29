@@ -43,7 +43,7 @@ Resolve the reviewer to launch flags:
 
 | Reviewer name | `--model` | `--thinking` |
 |---|---|---|
-| sol | `openai-codex/gpt-6.1-sol` | `high` |
+| sol | `openai-codex/gpt-6.2-sol` | `high` |
 | opus | `anthropic/claude-opus-5-5` | `high` |
 | neon | `vercel-ai-gateway/google/gemini-4-neon` | `high` |
 
