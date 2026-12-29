@@ -1,66 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "c817f6f36acd483294144694a935a76d3e3eb101",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T16:22:33.859Z",
-      "updatedAt": "2026-08-14T16:22:33.859Z"
-    },
-    "grill-with-docs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "skillFolderHash": "5fdcdeedf2d0c73b3ecb1da0a464dd885590f8d6",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T16:22:33.860Z",
-      "updatedAt": "2026-08-14T16:22:33.860Z"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "fd99bcbb818f7ef766b83656fb5fac0b58e223ad",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T16:22:33.860Z",
-      "updatedAt": "2026-08-14T16:22:33.860Z"
-    },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "184d485ae68a2132893a94239b2b85d253e6152b",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T16:22:33.861Z",
-      "updatedAt": "2026-08-14T16:22:33.861Z"
-    },
-    "resolving-merge-conflicts": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
-      "skillFolderHash": "6aa1ed0b40fac0ebea5c0cf6f2addf82c99b6323",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-08-14T16:22:33.861Z",
-      "updatedAt": "2026-08-14T16:22:33.861Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-08-14T16:22:38.038Z",
-      "updatedAt": "2026-08-14T16:22:38.038Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -79,5 +17,77 @@
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "find-skills": {
+      "installedAt": "2026-08-14T16:22:38.038Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-08-14T16:22:38.038Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-08-14T16:22:33.859Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "c817f6f36acd483294144694a935a76d3e3eb101",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-14T16:22:33.859Z"
+    },
+    "grill-with-docs": {
+      "installedAt": "2026-08-14T16:22:33.860Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "5fdcdeedf2d0c73b3ecb1da0a464dd885590f8d6",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-14T16:22:33.860Z"
+    },
+    "grilling": {
+      "installedAt": "2026-08-14T16:22:33.860Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "fd99bcbb818f7ef766b83656fb5fac0b58e223ad",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-14T16:22:33.860Z"
+    },
+    "handoff": {
+      "installedAt": "2026-08-14T16:22:33.861Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "184d485ae68a2132893a94239b2b85d253e6152b",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-14T16:22:33.861Z"
+    },
+    "resolving-merge-conflicts": {
+      "installedAt": "2026-08-14T16:22:33.861Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "6aa1ed0b40fac0ebea5c0cf6f2addf82c99b6323",
+      "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-08-14T16:22:33.861Z"
+    },
+    "unslop": {
+      "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "installedAt": "2026-12-29T18:49:09.291Z",
+      "skillFolderHash": "64cfeecdfc3c68d652f98116c5281958be42a26c",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heydamir/unslop.git",
+      "updatedAt": "2026-12-29T18:49:09.291Z"
+    }
+  },
+  "version": 3
 }
